@@ -1,0 +1,33 @@
+{
+  "release_url": "https://github.com/gaiceson/secretguard-jetbrains/releases/tag/v1.0.0",
+  "release_id": 492414940,
+  "tag": "v1.0.0",
+  "name": "v1.0.0 \u2014 SecretGuard for JetBrains IDEs",
+  "published_at": "2026-12-22T07:30:30Z",
+  "assets": [
+    {
+      "name": "secretguard-jetbrains-1.0.0.zip",
+      "size": 162742,
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/gaiceson/secretguard-jetbrains/releases/download/v1.0.0/secretguard-jetbrains-1.0.0.zip"
+    }
+  ],
+  "verified_download": {
+    "http": 200,
+    "size": 162742,
+    "sha256": "8e1113a5b8eca2a748b78702eab224bd175302690346f1007e26bd884f4999ff"
+  },
+  "repo": {
+    "visibility": "public",
+    "default_branch": "main",
+    "topics": [
+      "api-key",
+      "intellij-plugin",
+      "jetbrains",
+      "secret-scanner",
+      "security"
+    ],
+    "homepage": "https://plugins.jetbrains.com/plugin/37604-secretguard--real-time-api-key--secret-leak-blocker"
+  },
+  "repo_about_updated_via": "github.com web UI (About -> Edit repository metadata) because the temp fine-grained PAT had Contents-only permission"
+}
