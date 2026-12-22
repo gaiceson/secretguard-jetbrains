@@ -6,3 +6,4 @@ out/
 local.properties
 .DS_Store
 .intellijPlatform/
+evidence/preview-src/*.html
