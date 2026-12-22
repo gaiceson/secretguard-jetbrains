@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="sgBg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#0D4A56"/>
+    </linearGradient>
+    <linearGradient id="sgScan" x1="10" y1="22" x2="30" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="8" fill="url(#sgBg)"/>
+  <path d="M20 5.5l11 4v9.2c0 7.2-4.6 12.6-11 15.3-6.4-2.7-11-8.1-11-15.3V9.5l11-4z" fill="#F8FAFC"/>
+  <path d="M20 8.2l8.4 3.1v7.4c0 5.8-3.5 10.2-8.4 12.5-4.9-2.3-8.4-6.7-8.4-12.5v-7.4L20 8.2z" fill="#0F172A"/>
+  <circle cx="20" cy="16.2" r="3.1" fill="#34D399"/>
+  <path d="M18.5 18.2h3l1.1 6.2h-5.2l1.1-6.2z" fill="#34D399"/>
+  <rect x="10.5" y="21.3" width="19" height="1.8" fill="url(#sgScan)" fill-opacity="0.95"/>
+  <circle cx="30.2" cy="30.2" r="3.2" fill="#10B981" stroke="#0B1220" stroke-width="1.2"/>
+</svg>

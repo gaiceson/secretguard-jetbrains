@@ -1,0 +1,712 @@
+{
+  "generatedAt": "2026-12-22 (KST)",
+  "jdk": "Temurin 17.0.21.1+2",
+  "gradle": "9.9.4",
+  "intellijPlatformGradlePlugin": "2.20.1",
+  "baseIde": "IntelliJ IDEA Community 2024.1.7 (IC-241.19416.15)",
+  "plugin": {
+    "id": "com.ohtoson.secretguard",
+    "name": "SecretGuard - Real-time API Key & Secret Leak Blocker",
+    "version": "1.0.0",
+    "sinceBuild": "241",
+    "untilBuild": "(unset, open-ended)"
+  },
+  "artifact": {
+    "path": "build/distributions/secretguard-jetbrains-1.0.0.zip",
+    "size_bytes": 162742,
+    "sha256": "8e1113a5b8eca2a748b78702eab224bd175302690346f1007e26bd884f4999ff"
+  },
+  "tests": {
+    "total": 113,
+    "passed": 113,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "verifier": {
+    "ide": "IC-241.19416.15",
+    "result": "Compatible",
+    "deprecatedApiUsages": 0,
+    "dynamicPluginEligible": true
+  },
+  "testCases": [
+    {
+      "class": "com.ohtoson.secretguard.core.CliTest",
+      "name": "parsesCliArguments()",
+      "time_s": 0.016,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CliTest",
+      "name": "blocksCommitsWithStagedSecretsAndPrintsMaskedFindings(Path)",
+      "time_s": 0.093,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CliTest",
+      "name": "skipsNonGitDirectoriesWithZeroExitCode(Path)",
+      "time_s": 0.006,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CliTest",
+      "name": "honoursIgnoreRulesAndWorkspaceCustomRules(Path)",
+      "time_s": 0.037,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CliTest",
+      "name": "installedHookBlocksAndAllowsGitCommitsEndToEnd(Path)",
+      "time_s": 0.378,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CliTest",
+      "name": "passesWhenStagedChangesAreClean(Path)",
+      "time_s": 0.025,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CustomRulesTest",
+      "name": "dropsMalformedItems()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CustomRulesTest",
+      "name": "roundTripsThroughJson()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CustomRulesTest",
+      "name": "keepsValidRulesAndNormalizesSeverity()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CustomRulesTest",
+      "name": "rejectsEmptyOverlyLongAndInvalidPatterns()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CustomRulesTest",
+      "name": "acceptsValidPatterns()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.CustomRulesTest",
+      "name": "buildsStableRuleIds()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EntropyTest",
+      "name": "ignoresLowEntropyValuesAndHonoursCustomThreshold()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EntropyTest",
+      "name": "recognisesUuids()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EntropyTest",
+      "name": "acceptsRandomLookingSecrets()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EntropyTest",
+      "name": "computesKnownEntropyValues()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EntropyTest",
+      "name": "detectsCharacterClasses()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EntropyTest",
+      "name": "findsJsonStyleAndYamlStyleValues()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EntropyTest",
+      "name": "scoresRandomLookingTokensAboveTheDefaultThreshold()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EntropyTest",
+      "name": "findsAssignedHighEntropyLiteralsWithExactOffsets()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EntropyTest",
+      "name": "recognisesTemplatesMasksAndCommonPlaceholders()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EntropyTest",
+      "name": "ignoresUnassignedLiteralsPlaceholdersUuidsPathsAndUrls()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EnvExampleTest",
+      "name": "mergesIntoAnExistingEnvExampleWithoutDuplicatingNames(Path)",
+      "time_s": 0.004,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EnvExampleTest",
+      "name": "collectsVariableNamesFromEnvFilesIncludingShortValues(Path)",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EnvExampleTest",
+      "name": "recognizesEnvFileNames()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EnvExampleTest",
+      "name": "leavesExistingFileUnchangedWhenNothingIsMissing(Path)",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.EnvExampleTest",
+      "name": "generatesPlaceholderNamesFromWorkspaceSecretsNeverValues(Path)",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "reportsNotAGitRepoForPlainFolders(Path)",
+      "time_s": 0.008,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "returnsZeroStagedFilesOnACleanRepository(Path)",
+      "time_s": 0.024,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "sortsStagedFilesByPath(Path)",
+      "time_s": 0.021,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "buildsAShellHookScriptThatCallsTheBundledCli()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "usesTheStagedVersionEvenWhenTheWorkingTreeWasFixedAfterwards(Path)",
+      "time_s": 0.02,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "scansOnlyStagedContentNotUnstagedWorkingTreeEdits(Path)",
+      "time_s": 0.033,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "respectsSecretGuardIgnoreAndCustomRulesFromVscodeSettings(Path)",
+      "time_s": 0.029,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "neverOverwritesAForeignHookWithoutForceAndBacksItUpWhenForced(Path)",
+      "time_s": 0.028,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "installsDetectsAndRemovesTheHook(Path)",
+      "time_s": 0.027,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "parsesJsoncWithCommentsAndTrailingCommas(Path)",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "refusesToRemoveAForeignHook(Path)",
+      "time_s": 0.011,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.GitTest",
+      "name": "returnsEmptyCustomRulesForMissingOrInvalidSettings(Path)",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.IgnoreTest",
+      "name": "matchesDirectoriesGlobsAnchorsAndNegations()",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.IgnoreTest",
+      "name": "splitsRuleLinesOutOfPathPatterns()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.IgnoreTest",
+      "name": "returnsEmptyRulesForEmptyInput()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.IgnoreTest",
+      "name": "ignoresDirectoryReportsOnlyTheDirectoryPathItself()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.IgnoreTest",
+      "name": "parsesCommentsAndBlankLinesOut()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.IgnoreTest",
+      "name": "normalizesRelativePaths()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "productConfigIsWiredToTheRealGumroadProduct()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "revokesRefundedDisputedChargebacked()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "revokesEndedFailedCancelledSubscriptions()",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "reverifySchedule()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "graceRequiresSameKey()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "clearsOfflineFlagAfterSuccessfulReverification()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "revokedLocksImmediatelyEvenWithinGrace()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "applyActiveThenOfflineGraceWithinSevenDays()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "rejectsDifferentProduct()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "describeStates()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "keepsActiveForFutureSubscriptionEnd()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "handlesHttpErrors()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "emptyStateIsFree()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "activatesOnValidPurchase()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.LicenseLogicTest",
+      "name": "normalizesKeysAndBuildsBody()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.PluginDescriptorTest",
+      "name": "identityFields()",
+      "time_s": 0.003,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.PluginDescriptorTest",
+      "name": "sourceCodeOnlyReferencesAllowedNetworkEndpoints()",
+      "time_s": 0.097,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.PluginDescriptorTest",
+      "name": "projectDocsAndLicense()",
+      "time_s": 0.007,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.PluginDescriptorTest",
+      "name": "allActionsAreRegisteredAndGrouped()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.PluginDescriptorTest",
+      "name": "menuPlacementsAndShortcuts()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.PluginDescriptorTest",
+      "name": "pluginIconExists()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.PluginDescriptorTest",
+      "name": "descriptionAndChangeNotesAreSubstantial()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.PluginDescriptorTest",
+      "name": "extensionsRegistered()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.PluginDescriptorTest",
+      "name": "compatibility()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RedactorTest",
+      "name": "convertsIdentifiersToUpperSnakeCase()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RedactorTest",
+      "name": "onlyReplacesTheSecretValueKeepingTheRestOfTheLineIntact()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RedactorTest",
+      "name": "usesPerFindingEnvNamesAndSuggestedEnv()",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RedactorTest",
+      "name": "sanitizesEnvNames()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RedactorTest",
+      "name": "suggestsNamesFromTheSurroundingAssignment()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RedactorTest",
+      "name": "exposesTheRedactedTokenConstant()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RedactorTest",
+      "name": "replacesTheSecretRangeWithRedactedOrProcessEnvReference()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RedactorTest",
+      "name": "appliesMultipleRedactionsFromTheEndWithoutShiftingOffsets()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RedactorTest",
+      "name": "fallsBackToRuleHintsForGenericIdentifiersOrBareValues()",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ReportTest",
+      "name": "markdownReportsACleanResultWhenThereAreNoFindings(Path)",
+      "time_s": 0.004,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ReportTest",
+      "name": "markdownSummarisesFindingsWithMaskedPreviewsAndNoRawSecrets(Path)",
+      "time_s": 0.005,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ReportTest",
+      "name": "formatsFileSafeTimestamps()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ReportTest",
+      "name": "jsonEmitsAStructuredReportWithoutRawSecrets(Path)",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RulesTest",
+      "name": "reportsExactSecretValueRangeForCapturingGroups()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RulesTest",
+      "name": "hasProcessEnvNameHintsForEveryBuiltInRulePlusEntropy()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RulesTest",
+      "name": "everyExplicitSampleIsDetectedWithTheExpectedRuleId()",
+      "time_s": 0.01,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RulesTest",
+      "name": "benignSamplesProduceNoFindings()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RulesTest",
+      "name": "everyRuleHasNameDescriptionCategorySeverityAndCompilableRegex()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RulesTest",
+      "name": "ignoresPlaceholderAssignments()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RulesTest",
+      "name": "shipsFortyEightBuiltInPatternsWithUniqueIds()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.RulesTest",
+      "name": "hasPositiveSampleForEveryRule()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "runsCustomRegexRulesAndSupportsCaseInsensitivePrefix()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "prefersOpenrouterOverGenericOpenaiPrefix()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "respectsDisabledRuleIdsFromIgnoreFile()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "honoursRaisedEntropyThreshold()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "masksThePreviewAndNeverEmbedsTheRawSecret()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "doesNotLoopForeverOnZeroLengthRegexMatches()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "reportsOneBasedLineAndColumnOfTheSecretValue()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "countsMultipleFindingsSeveritiesAndByRule()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "prefersExplicitRuleOverEntropyForTheSameString()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "computesSuggestedEnvNameOnFindings()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "truncatesTextOverMaxBytesAndMarksResultTruncated()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "prefersDbConnectionStringOverUrlEmbeddedPassword()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "prefersPrivateKeyBlockOverPrivateKeyHeader()",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "canDisableTheEntropyRule()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "maskSecretHandlesShortMediumAndLongValues()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.ScannerTest",
+      "name": "compileCustomRulesSkipsBlankAndInvalidEntries()",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.WorkspaceTest",
+      "name": "returnsCorrectLineColumnMetadataAndErrorWarningCounts(Path)",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.WorkspaceTest",
+      "name": "readsSecretGuardIgnoreOrReturnsEmptyRuleSet(Path)",
+      "time_s": 0.001,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.WorkspaceTest",
+      "name": "detectsBinaryPathsByExtension()",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.WorkspaceTest",
+      "name": "scansTextFilesAppliesIgnoreAndSkipsNoise(Path)",
+      "time_s": 0.004,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.WorkspaceTest",
+      "name": "returnsEmptyResultForMissingDirectory(Path)",
+      "time_s": 0.0,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.WorkspaceTest",
+      "name": "respectsMaxFileBytesAndRecordsSkippedReasons(Path)",
+      "time_s": 0.002,
+      "status": "passed"
+    },
+    {
+      "class": "com.ohtoson.secretguard.core.WorkspaceTest",
+      "name": "supportsCustomRulesAndDisablingThem(Path)",
+      "time_s": 0.001,
+      "status": "passed"
+    }
+  ]
+}

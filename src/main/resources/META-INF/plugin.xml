@@ -1,0 +1,132 @@
+<idea-plugin>
+  <id>com.ohtoson.secretguard</id>
+  <name>SecretGuard - Real-time API Key &amp; Secret Leak Blocker</name>
+  <vendor url="https://github.com/gaiceson/secretguard-jetbrains">Ohtoson</vendor>
+
+  <description><![CDATA[
+    <p><b>SecretGuard</b> watches your code as you type, paste and save and flags API keys, tokens, passwords, private keys and other secrets <b>before they reach Git history</b>. Everything is scanned locally in your JetBrains IDE &mdash; no telemetry, no analytics, no accounts.</p>
+
+    <h3>Free (always included)</h3>
+    <ul>
+      <li><b>Real-time diagnostics</b> &mdash; as you edit, SecretGuard underlines suspected secrets in the editor and lists them in the <b>Problems</b> panel. It ships <b>48 built-in patterns</b> covering:
+        <ul>
+          <li>AI providers (Anthropic, OpenAI, OpenRouter, Google AI / Gemini, Hugging Face, Replicate, Groq, Perplexity)</li>
+          <li>Cloud (AWS access key IDs and secret access keys, Azure Storage account keys, DigitalOcean, Supabase)</li>
+          <li>Version control &amp; package registries (GitHub classic/OAuth/App/fine-grained tokens, GitLab, npm, PyPI, RubyGems, Docker Hub)</li>
+          <li>Payments (Stripe secret/restricted keys, Square, Shopify)</li>
+          <li>Messaging &amp; SaaS (Slack tokens/webhooks, Discord bot tokens/webhooks, Telegram bot tokens, Twilio, SendGrid, Mailgun, Mailchimp, Notion, Airtable, Figma, Linear)</li>
+          <li>Auth &amp; keys (JWTs, private key blocks, Bearer tokens, OAuth client secrets, passwords in URLs, database URIs with passwords)</li>
+          <li>Generic hard-coded API key / token / password assignments and <code>.env</code>-style secret assignments</li>
+        </ul>
+      </li>
+      <li><b>Shannon-entropy detection</b> for unknown high-entropy strings assigned with <code>=</code> or <code>:</code>.</li>
+      <li><b>One-click Quick Fix</b> (Alt+Enter on a finding):
+        <ul>
+          <li><b>Replace with [REDACTED]</b></li>
+          <li><b>Replace with process.env.&lt;NAME&gt;</b> &mdash; the variable name comes from the surrounding assignment (for example <code>const stripeSecretKey = "..."</code> becomes <code>process.env.STRIPE_SECRET_KEY</code>) or from the rule that matched.</li>
+        </ul>
+      </li>
+      <li><b>Scan Current File</b>, <b>Scan Open Tabs</b> and <b>Fix All Issues in Current File</b>.</li>
+    </ul>
+
+    <h3>Pro &mdash; $19 one-time lifetime license</h3>
+    <p>Get Pro at <a href="https://gaiceson.gumroad.com/l/secretguard-pro">https://gaiceson.gumroad.com/l/secretguard-pro</a></p>
+    <ul>
+      <li><b>Scan Workspace (Pro)</b> &mdash; scans every text file in the workspace, respects <code>.secretguardignore</code>, skips binaries, lock files and oversized files, and lists all findings with masked previews.</li>
+      <li><b>Scan Git Staged Changes (Pro)</b> &mdash; checks exactly what is about to be committed (the staged/index content, not your unsaved working tree).</li>
+      <li><b>Pre-commit secret guard (Pro)</b> &mdash; one action installs a Git <code>pre-commit</code> hook that blocks commits containing secrets; one action removes it. Existing hooks that were not created by SecretGuard are never overwritten without permission. Emergency bypass: <code>git commit --no-verify</code>.</li>
+      <li><b>.secretguardignore (Pro)</b> &mdash; gitignore-style ignore patterns plus <code>rule:&lt;rule-id&gt;</code> lines that disable individual rules for the workspace.</li>
+      <li><b>Custom regex rules (Pro)</b> &mdash; add your own secret patterns (name + regular expression + severity). Prefix a pattern with <code>(?i)</code> for case-insensitive matching.</li>
+      <li><b>Export Security Audit Report (Pro)</b> &mdash; writes a Markdown or JSON report (<code>SecretGuard-Report-&lt;timestamp&gt;.md|json</code>) to the workspace root with summary counts, per-rule tables, masked previews, recommendations and file/line locations.</li>
+      <li><b>Generate .env.example (Pro)</b> &mdash; creates or updates <code>.env.example</code> with placeholder variable names for the secrets and <code>.env</code> entries detected in the workspace. Variable names only &mdash; no secret values are ever written.</li>
+    </ul>
+
+    <p><b>Activate Pro:</b> purchase at <a href="https://gaiceson.gumroad.com/l/secretguard-pro">https://gaiceson.gumroad.com/l/secretguard-pro</a> ($19 one-time), then paste the license key from your Gumroad receipt in <b>Tools &rarr; SecretGuard &rarr; Activate Pro License...</b>. The key is verified with the Gumroad License API at most once every 24 hours; Pro keeps working offline for up to 7 days after the last successful check. Refunds, disputes and chargebacks lock Pro immediately.</p>
+
+    <p><b>Privacy:</b> SecretGuard runs entirely locally. No telemetry, no analytics, no accounts. The only network request is the Gumroad license verification (<a href="https://api.gumroad.com/v2/licenses/verify">https://api.gumroad.com/v2/licenses/verify</a>), made when you activate a key or when a due re-check runs (at most once every 24 hours). Diagnostics, dialogs and reports show <b>masked previews only</b> (typically the first and last few characters); raw secrets are never logged or written to reports.</p>
+
+    <p><b>Compatibility:</b> IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, Rider, RubyMine, CLion, DataGrip and other IntelliJ-based IDEs 2024.1+ (Community and Ultimate alike), because it depends only on <code>com.intellij.modules.platform</code>.</p>
+
+    <p><b>Open source (MIT):</b> <a href="https://github.com/gaiceson/secretguard-jetbrains">github.com/gaiceson/secretguard-jetbrains</a></p>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <h3>1.0.0 &mdash; initial release</h3>
+    <ul>
+      <li>Free: real-time secret detection (inspection) with 48 built-in patterns + Shannon-entropy detection, Quick Fixes (Replace with [REDACTED] / Replace with process.env.NAME), Scan Current File, Scan Open Tabs, Fix All Issues in Current File.</li>
+      <li>Pro ($19 lifetime, Gumroad license): Scan Workspace, Scan Git Staged Changes, Pre-commit secret guard (install/remove), .secretguardignore, Custom regex rules, Export Security Audit Report (Markdown/JSON), Generate .env.example.</li>
+      <li>Settings page (Settings &rarr; Tools &rarr; SecretGuard), license activation/verification/deactivation, 7-day offline grace.</li>
+    </ul>
+  ]]></change-notes>
+
+  <idea-version since-build="241"/>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <notificationGroup id="SecretGuard" displayType="BALLOON" isLogByDefault="true"/>
+    <applicationService serviceImplementation="com.ohtoson.secretguard.SecretGuardSettingsService"/>
+    <applicationService serviceImplementation="com.ohtoson.secretguard.SecretGuardLicenseService"/>
+    <applicationConfigurable id="com.ohtoson.secretguard.settings" displayName="SecretGuard"
+                             instance="com.ohtoson.secretguard.SecretGuardConfigurable"/>
+    <localInspection shortName="SecretGuardSecrets" groupName="SecretGuard"
+                     displayName="SecretGuard: hard-coded secrets and API keys"
+                     enabledByDefault="true" level="WARNING"
+                     implementationClass="com.ohtoson.secretguard.SecretGuardInspection"/>
+  </extensions>
+
+  <actions>
+    <action id="SecretGuard.ScanCurrentFile" class="com.ohtoson.secretguard.actions.ScanCurrentFileAction">
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </action>
+    <action id="SecretGuard.ScanOpenTabs" class="com.ohtoson.secretguard.actions.ScanOpenTabsAction"/>
+    <action id="SecretGuard.FixAllInFile" class="com.ohtoson.secretguard.actions.FixAllInFileAction">
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </action>
+    <action id="SecretGuard.ShowMenu" class="com.ohtoson.secretguard.actions.ShowMenuAction"/>
+    <action id="SecretGuard.ScanWorkspace" class="com.ohtoson.secretguard.actions.ScanWorkspaceAction">
+      <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+    </action>
+    <action id="SecretGuard.ScanStaged" class="com.ohtoson.secretguard.actions.ScanStagedAction"/>
+    <action id="SecretGuard.InstallGitHook" class="com.ohtoson.secretguard.actions.InstallGitHookAction"/>
+    <action id="SecretGuard.RemoveGitHook" class="com.ohtoson.secretguard.actions.RemoveGitHookAction"/>
+    <action id="SecretGuard.EditIgnoreFile" class="com.ohtoson.secretguard.actions.EditIgnoreFileAction"/>
+    <action id="SecretGuard.ManageCustomRules" class="com.ohtoson.secretguard.actions.ManageCustomRulesAction"/>
+    <action id="SecretGuard.ExportReport" class="com.ohtoson.secretguard.actions.ExportReportAction"/>
+    <action id="SecretGuard.GenerateEnvExample" class="com.ohtoson.secretguard.actions.GenerateEnvExampleAction"/>
+
+    <action id="SecretGuard.ActivateLicense" class="com.ohtoson.secretguard.actions.LicenseActions$ActivateLicenseAction"/>
+    <action id="SecretGuard.VerifyLicense" class="com.ohtoson.secretguard.actions.LicenseActions$VerifyLicenseAction"/>
+    <action id="SecretGuard.DeactivateLicense" class="com.ohtoson.secretguard.actions.LicenseActions$DeactivateLicenseAction"/>
+    <action id="SecretGuard.Upgrade" class="com.ohtoson.secretguard.actions.LicenseActions$UpgradeAction"/>
+    <action id="SecretGuard.LicenseStatus" class="com.ohtoson.secretguard.actions.LicenseActions$LicenseStatusAction"/>
+    <action id="SecretGuard.OpenSettings" class="com.ohtoson.secretguard.actions.LicenseActions$OpenSettingsAction"/>
+
+    <group id="SecretGuard.ToolsGroup" popup="true" text="SecretGuard"
+           description="SecretGuard - Real-time API Key &amp; Secret Leak Blocker">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <reference ref="SecretGuard.ShowMenu"/>
+      <separator/>
+      <reference ref="SecretGuard.ScanCurrentFile"/>
+      <reference ref="SecretGuard.ScanOpenTabs"/>
+      <reference ref="SecretGuard.FixAllInFile"/>
+      <separator/>
+      <reference ref="SecretGuard.ScanWorkspace"/>
+      <reference ref="SecretGuard.ScanStaged"/>
+      <reference ref="SecretGuard.InstallGitHook"/>
+      <reference ref="SecretGuard.RemoveGitHook"/>
+      <reference ref="SecretGuard.EditIgnoreFile"/>
+      <reference ref="SecretGuard.ManageCustomRules"/>
+      <reference ref="SecretGuard.ExportReport"/>
+      <reference ref="SecretGuard.GenerateEnvExample"/>
+      <separator/>
+      <reference ref="SecretGuard.ActivateLicense"/>
+      <reference ref="SecretGuard.VerifyLicense"/>
+      <reference ref="SecretGuard.DeactivateLicense"/>
+      <reference ref="SecretGuard.LicenseStatus"/>
+      <reference ref="SecretGuard.Upgrade"/>
+      <separator/>
+      <reference ref="SecretGuard.OpenSettings"/>
+    </group>
+  </actions>
+</idea-plugin>
